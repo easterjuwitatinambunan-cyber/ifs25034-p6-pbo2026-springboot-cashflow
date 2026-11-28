@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.stream.Stream;
+import java.util.List;
 
 /** Memuat berkas .env ke System properties sebelum Spring Boot start (env OS tetap diutamakan). */
 public final class DotEnv {
@@ -20,11 +20,13 @@ public final class DotEnv {
         if (!Files.exists(file)) {
             return;
         }
-        try (Stream<String> lines = Files.lines(file)) {
-            lines.forEach(DotEnv::apply);
+        List<String> lines;
+        try {
+            lines = Files.readAllLines(file);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+        lines.forEach(DotEnv::apply);
     }
 
     private static void apply(String rawLine) {
