@@ -1,0 +1,95 @@
+/* ===== Cashflow - styles.css ===== */
+:root {
+  --cf-primary: #2563EB;
+  --cf-footer-bg: #F3F4F6;
+  --cf-border: #D1D5DB;
+}
+
+body { background: #F8FAFC; }
+
+/* --- Kursor pointer untuk semua elemen interaktif --- */
+vaadin-button,
+vaadin-menu-bar-button,
+vaadin-menu-bar-item,
+vaadin-context-menu-item,
+vaadin-tab,
+vaadin-drawer-toggle,
+vaadin-upload-button,
+vaadin-upload [slot="add-button"],
+vaadin-grid-sorter,
+vaadin-side-nav-item::part(content),
+vaadin-select::part(toggle-button),
+a,
+a[router-link],
+[role="button"] {
+  cursor: pointer;
+}
+
+vaadin-button[disabled],
+vaadin-menu-bar-button[disabled],
+vaadin-menu-bar-item[disabled],
+vaadin-context-menu-item[disabled],
+vaadin-tab[disabled],
+vaadin-upload-button[disabled] {
+  cursor: not-allowed;
+}
+
+/* --- Dialog: header biru primer, footer abu-abu, tombol di kanan --- */
+vaadin-dialog-overlay::part(header) {
+  background-color: var(--cf-primary);
+  color: #FFFFFF;
+  justify-content: space-between;
+}
+vaadin-dialog-overlay::part(title) { color: #FFFFFF; font-weight: 600; }
+vaadin-dialog-overlay::part(footer) {
+  background-color: var(--cf-footer-bg);
+  border-top: 1px solid var(--cf-border);
+  justify-content: flex-end;
+  gap: var(--lumo-space-s, 0.5rem);
+}
+
+/* --- Header aplikasi --- */
+.app-header { padding: 0 var(--lumo-space-m, 1rem); }
+.app-title { font-size: 1.25rem; margin: 0; color: #1E3A8A; }
+
+/* --- Kartu halaman & autentikasi --- */
+.page-card {
+  background: #FFFFFF;
+  border: 1px solid var(--cf-border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.page-card h2 { margin: 0; font-size: 1.15rem; }
+
+.auth-card {
+  background: #FFFFFF;
+  border: 1px solid var(--cf-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.auth-card h1 { margin: 0; font-size: 1.5rem; }
+.auth-card p { margin: 0; color: #374151; }
+
+/* --- Kartu ringkasan saldo --- */
+.summary-card {
+  background: #FFFFFF;
+  border: 1px solid var(--cf-border);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  min-width: 190px;
+  flex: 1 1 190px;
+  display: flex;
+  flex-direction: column;
+}
+.summary-label { color: #374151; font-size: 0.875rem; }
+.summary-value { font-size: 1.25rem; font-weight: 700; color: #111827; }
