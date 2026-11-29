@@ -41,5 +41,6 @@ app:
 
 vaadin:
   launch-browser: false
+  resourceCacheTime: 31536000
   liveReload:
     enabled: true

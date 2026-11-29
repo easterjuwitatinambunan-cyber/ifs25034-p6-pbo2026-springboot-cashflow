@@ -17,6 +17,7 @@ public abstract class ProtectedView extends VerticalLayout implements BeforeEnte
     protected ProtectedView(IUserRepository userRepository) {
         this.userRepository = userRepository;
         setSizeFull();
+        getElement().setAttribute("role", "main");
         setPadding(true);
     }
 
