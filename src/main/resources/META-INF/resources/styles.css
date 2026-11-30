@@ -93,3 +93,7 @@ vaadin-dialog-overlay::part(footer) {
 }
 .summary-label { color: #374151; font-size: 0.875rem; }
 .summary-value { font-size: 1.25rem; font-weight: 700; color: #111827; }
+/* Indikator koneksi Vaadin: sembunyikan saat tidak aktif agar tidak dianggap konten di luar landmark */
+vaadin-connection-indicator:not(:popover-open) {
+  display: none !important;
+}

@@ -53,6 +53,8 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         header.setAlignItems(FlexComponent.Alignment.CENTER);
         header.expand(title);
         header.addClassName("app-header");
+        header.addClassName("app-header");
+        header.getElement().setAttribute("role", "banner");
         addToNavbar(header);
 
         SideNav nav = new SideNav();
